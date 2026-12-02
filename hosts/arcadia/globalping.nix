@@ -1,4 +1,4 @@
-{ ... }:
+{ config, lib, ... }:
 {
   virtualisation.oci-containers.containers = {
     globalping-probe = {
@@ -14,4 +14,7 @@
       environmentFiles = [ "/etc/globalping.env" ];
     };
   };
+
+  systemd.services.${config.virtualisation.oci-containers.containers.globalping-probe.serviceName}.serviceConfig.Restart =
+    lib.mkForce "always";
 }
