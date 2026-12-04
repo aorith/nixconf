@@ -19,7 +19,7 @@
     linger = true;
     # hashedPasswordFile = config.sops.secrets.aorith-hashedPassword.path;
     openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKmfktrz3eMNZ6aVJcvFC4ABOwMvS3g0gVuCAQKMwDSl aorith@msp"
+      "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBNV1rBXnDg0GHZgsOdW8No9rhsCMHGlMUvev0ODIS14sr17is/3IOSmTP6d2Sr/h7WOnz5EDXH+Gf7IH0C9ed8L72JB1SpcT2BwQAW+YXlB2Vy60U6SsiJKuX1x1OSchcA== aorith@msp"
       # Termux:
       "from=\"10.255.254.0/24,10.255.255.0/24\" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHNYo2UDjYeGnvf8WhyAIh7AnAEI5NNXchgibAZXcnks u0_a480@localhost"
     ];
