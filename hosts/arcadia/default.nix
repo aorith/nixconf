@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -36,7 +36,7 @@
             set whitelist4 {
               type ipv4_addr
               flags interval # cidr ranges
-              elements = { 127.0.0.1/24, 10.255.254.0/24, 172.17.0.0/16, 172.18.0.0/16 }
+              elements = { 127.0.0.0/8, 10.255.254.0/24 }
             }
 
             set ban4 {
@@ -82,19 +82,8 @@
       ];
     };
 
-    virtualisation.docker = {
-      enable = true;
-      extraOptions = "--iptables=False --firewall-backend=nftables";
-      extraPackages = [ pkgs.nftables ];
-      autoPrune = {
-        dates = "daily";
-        flags = [
-          "--all"
-          "--volumes"
-        ];
-      };
-    };
-    users.users.aorith.extraGroups = [ "docker" ];
+    # Services bind to addresses (e.g. wg0) that may not exist yet at startup
+    boot.kernel.sysctl."net.ipv4.ip_nonlocal_bind" = 1;
 
     system.stateVersion = "23.11"; # Did you read the comment?
   };

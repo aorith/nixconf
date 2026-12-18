@@ -84,8 +84,8 @@
       openssl
       findutils
     ];
+    unitConfig.ConditionPathExists = "/var/lib/syncthing/luks-mounted";
     script = ''
-      #!/bin/sh
       set -ex
 
       keepass_dir="$HOME/Syncthing/KeePass/0DB"
@@ -110,7 +110,7 @@
       fi
 
       # keep only 60 backups
-      find "$keepass_dir/Backups/" -name '*.kdbx' -type f -printf '%T@ %p\n' | sort -rn | tail -n +60 | awk '{print $NF}' | xargs --no-run-if-empty rm
+      find "$keepass_dir/Backups/" -name '*.kdbx' -type f -printf '%T@ %p\n' | sort -rn | tail -n +61 | awk '{print $NF}' | xargs --no-run-if-empty rm
     '';
     serviceConfig = {
       Type = "oneshot";

@@ -44,8 +44,7 @@
   };
   console = {
     font = "Lat2-Terminus16";
-    keyMap = lib.mkForce "es";
-    useXkbConfig = true;
+    keyMap = lib.mkDefault "es";
   };
 
   services.journald.settings.Journal = {

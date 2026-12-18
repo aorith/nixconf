@@ -20,13 +20,15 @@
       forward-zone = [
         {
           name = ".";
+          forward-tls-upstream = true;
           forward-addr = [
             "8.8.8.8@853#dns.google"
-            "8.8.4.4"
+            "8.8.4.4@853#dns.google"
           ];
         }
         {
           name = "ifconfig.io.";
+          forward-tls-upstream = true;
           forward-addr = [
             "1.1.1.1@853#cloudflare-dns.com"
             "1.0.0.1@853#cloudflare-dns.com"

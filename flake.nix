@@ -7,6 +7,8 @@
     # Using unstable everywhere atm
     nixpkgs-unstable.url = "github:NixOS/nixpkgs?ref=nixos-unstable";
 
+    systems.url = "github:nix-systems/default";
+
     neovim-flake.url = "github:aorith/neovim-flake";
 
     treefmt-nix.url = "github:numtide/treefmt-nix";

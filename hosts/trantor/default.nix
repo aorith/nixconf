@@ -16,6 +16,9 @@
   networking.enableIPv6 = false;
   networking.firewall.enable = false;
 
+  # sshd and syncthing bind to an address that may not exist yet at startup
+  boot.kernel.sysctl."net.ipv4.ip_nonlocal_bind" = 1;
+
   services.openssh = {
     enable = true;
     settings.AllowUsers = [ "aorith" ];

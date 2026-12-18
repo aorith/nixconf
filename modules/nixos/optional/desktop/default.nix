@@ -28,6 +28,9 @@ in
     pkgs.adwaita-icon-theme
   ];
 
+  # Console keymap from xkb settings (layout + ctrl:nocaps)
+  console.useXkbConfig = true;
+
   services.libinput.enable = true;
   services.xserver = {
     enable = lib.mkDefault true;

@@ -21,7 +21,6 @@
         "br0"
         "virbr0"
       ];
-      qemu.ovmf.enable = true;
     };
 
     docker = {
