@@ -4,6 +4,7 @@
     globalping-probe = {
       image = "docker.io/globalping/globalping-probe:latest";
       autoStart = true;
+      pull = "newer";
       extraOptions = [
         "--cap-drop=ALL"
         "--cap-add=NET_RAW"
