@@ -30,23 +30,37 @@
         };
         wireguardPeers = [
           {
-            # Nixos-vm
-            PublicKey = "0+wv8SrdQDG64U3Coz5yzlJLMnX7ReDNaopKzY4p1RA=";
-            AllowedIPs = [ "10.255.254.8/32" ];
+            # Phone
+            PublicKey = "TbRB49Gl1WY5aLDbAyZEzLg+wHRq2Sul/CDYxqfvDU8=";
+            AllowedIPs = [ "10.255.254.3/32" ];
+            PersistentKeepalive = 15;
+            PresharedKeyFile = "/etc/wireguard-keys/wg0.psk";
+          }
+          {
+            # Laptop
+            PublicKey = "qpJpTU8yDNyuCZ9kjolGDMA/Wz25BM5NReieARaWyVI=";
+            AllowedIPs = [ "10.255.254.4/32" ];
+            PersistentKeepalive = 15;
+            PresharedKeyFile = "/etc/wireguard-keys/wg0.psk";
+          }
+          {
+            # rpi3b
+            PublicKey = "cHnog8Yo3N4SbS3/Qf4MYOH7c8dvzGQNgp7sRYFtBls=";
+            AllowedIPs = [ "10.255.254.6/32" ];
             PersistentKeepalive = 15;
             PresharedKeyFile = "/etc/wireguard-keys/wg0.psk";
           }
           {
             # Trantor
-            PublicKey = "qpJpTU8yDNyuCZ9kjolGDMA/Wz25BM5NReieARaWyVI=";
+            PublicKey = "esIzfeG1dj/2ZuH1g0ev0IPjlQmClflYuho+QBEJ4AY=";
             AllowedIPs = [ "10.255.254.7/32" ];
             PersistentKeepalive = 15;
             PresharedKeyFile = "/etc/wireguard-keys/wg0.psk";
           }
           {
-            # Phone
-            PublicKey = "TbRB49Gl1WY5aLDbAyZEzLg+wHRq2Sul/CDYxqfvDU8=";
-            AllowedIPs = [ "10.255.254.3/32" ];
+            # Nixos-vm
+            PublicKey = "0+wv8SrdQDG64U3Coz5yzlJLMnX7ReDNaopKzY4p1RA=";
+            AllowedIPs = [ "10.255.254.8/32" ];
             PersistentKeepalive = 15;
             PresharedKeyFile = "/etc/wireguard-keys/wg0.psk";
           }
